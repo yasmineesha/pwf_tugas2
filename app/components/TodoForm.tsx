@@ -1,20 +1,43 @@
-import React from "react";
+'use client';
 
-export default function TodoForm() {
+import React from "react";
+import { Input} from "@/app/components/ui/input";
+import { Button } from "@/app/components/ui/button";
+
+type TodoFormProps = {
+    onAddTodo: (title: string) => void;
+}; 
+
+export default function TodoForm({ onAddTodo }: TodoFormProps) {
+    const [title, setTitle] = React.useState('');
+
+    const handleSUbmit = (e: React.FormEvent<HTMLFormElement>) => {
+        e.preventDefault();
+        const trimmedTitle = title.trim();
+        if (!trimmedTitle) return;
+        onAddTodo(trimmedTitle);
+        setTitle('');
+    };
+
     return (
-        <div className="mb-6 bg-gray-50 p-4 rounded-md border border-gray-100">
-            <form className="flex gap-2">
-                <input
+        <div className="mb-6 bg-white p-4 rounded-xl border border-gray-70"> 
+            <form onSubmit={handleSUbmit} className="flex gap-2">
+                <Input
                     type="text"
                     placeholder="Tambahkan tugas baru..."
-                    className="flex-1 border border-gray-800 p-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"
+                    className="flex-1 bg-white" 
+                    value={title}
+                    onChange={(e) => setTitle(e.target.value)}
+                    variantSize="md"
                 />
-                <button
+                <Button
                     type="submit"
-                    className="px-6 py-3 bg-blue-600 text-white font-medium rounded-md hover:bg-blue-700 disabled:opacity-50 transition-colors"
+                    disabled={!title.trim()}
+                    variant="default"
+                    size="md"
                 >
                     Tambah
-                </button>
+                </Button>
             </form>
         </div>
     );
